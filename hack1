@@ -1,0 +1,452 @@
+-- Panel de Desarrollo Compacto para Roblox Studio
+-- Diseño minimalista con más de 20 funciones
+-- Totalmente personalizable y arrastrable
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Crear UI principal
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "CompactDevPanel"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Frame principal compacto
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainPanel"
+mainFrame.Size = UDim2.new(0, 300, 0, 400) -- Tamaño reducido
+mainFrame.Position = UDim2.new(0.5, -150, 0.5, -200)
+mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true -- Hace el panel arrastrable
+mainFrame.Parent = screenGui
+
+-- Barra superior mejorada
+local topBar = Instance.new("Frame")
+topBar.Name = "TopBar"
+topBar.Size = UDim2.new(1, 0, 0, 30)
+topBar.Position = UDim2.new(0, 0, 0, 0)
+topBar.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+topBar.Parent = mainFrame
+
+-- Botón cerrar
+local closeButton = Instance.new("TextButton")
+closeButton.Name = "CloseButton"
+closeButton.Size = UDim2.new(0, 25, 0, 25)
+closeButton.Position = UDim2.new(1, -25, 0, 2)
+closeButton.BackgroundTransparency = 1
+closeButton.Text = "✕"
+closeButton.TextColor3 = Color3.new(1, 1, 1)
+closeButton.TextSize = 18
+closeButton.Parent = topBar
+
+-- Botón minimizar
+local minimizeButton = Instance.new("TextButton")
+minimizeButton.Name = "MinimizeButton"
+minimizeButton.Size = UDim2.new(0, 25, 0, 25)
+minimizeButton.Position = UDim2.new(1, -50, 0, 2)
+minimizeButton.BackgroundTransparency = 1
+minimizeButton.Text = "-"
+minimizeButton.TextColor3 = Color3.new(1, 1, 1)
+minimizeButton.TextSize = 20
+minimizeButton.Parent = topBar
+
+-- Título
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Name = "Title"
+titleLabel.Size = UDim2.new(1, -60, 1, 0)
+titleLabel.Position = UDim2.new(0, 10, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "DevTools Panel"
+titleLabel.TextColor3 = Color3.new(1, 1, 1)
+titleLabel.TextSize = 14
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.Parent = topBar
+
+-- Contenedor de pestañas compacto
+local tabsContainer = Instance.new("Frame")
+tabsContainer.Name = "TabsContainer"
+tabsContainer.Size = UDim2.new(1, 0, 0, 30)
+tabsContainer.Position = UDim2.new(0, 0, 0, 30)
+tabsContainer.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+tabsContainer.Parent = mainFrame
+
+-- Contenedor de contenido
+local contentContainer = Instance.new("Frame")
+contentContainer.Name = "ContentContainer"
+contentContainer.Size = UDim2.new(1, 0, 1, -60)
+contentContainer.Position = UDim2.new(0, 0, 0, 60)
+contentContainer.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+contentContainer.Parent = mainFrame
+
+-- Función para crear pestañas compactas
+local function createTab(name, position)
+	local tab = Instance.new("TextButton")
+	tab.Name = name .. "Tab"
+	tab.Size = UDim2.new(0, 70, 1, 0) -- Tamaño reducido
+	tab.Position = position
+	tab.BackgroundTransparency = 1
+	tab.Text = name
+	tab.TextColor3 = Color3.new(0.8, 0.8, 0.8)
+	tab.TextSize = 12 -- Texto más pequeño
+	tab.Parent = tabsContainer
+	return tab
+end
+
+-- Crear pestañas principales
+local movementTab = createTab("Mov", UDim2.new(0, 5, 0, 0))
+local playerTab = createTab("Jug", UDim2.new(0, 80, 0, 0))
+local worldTab = createTab("Mun", UDim2.new(0, 155, 0, 0))
+local toolsTab = createTab("Herr", UDim2.new(0, 230, 0, 0))
+
+-- Función para crear botones compactos
+local function createFunctionButton(name, position, parent, callback)
+	local button = Instance.new("TextButton")
+	button.Name = name .. "Button"
+	button.Size = UDim2.new(0, 130, 0, 25) -- Tamaño reducido
+	button.Position = position
+	button.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+	button.BorderSizePixel = 0
+	button.Text = name
+	button.TextColor3 = Color3.new(1, 1, 1)
+	button.TextSize = 12 -- Texto más pequeño
+	button.Parent = parent
+
+	button.MouseEnter:Connect(function()
+		button.BackgroundColor3 = Color3.fromRGB(65, 65, 70)
+	end)
+
+	button.MouseLeave:Connect(function()
+		button.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+	end)
+
+	button.MouseButton1Click:Connect(callback)
+	return button
+end
+
+-- Contenido de la pestaña Movimiento
+local movementContent = Instance.new("ScrollingFrame")
+movementContent.Name = "MovementContent"
+movementContent.Size = UDim2.new(1, 0, 1, 0)
+movementContent.Position = UDim2.new(0, 0, 0, 0)
+movementContent.BackgroundTransparency = 1
+movementContent.BorderSizePixel = 0
+movementContent.ScrollBarThickness = 6
+movementContent.Visible = true
+movementContent.Parent = contentContainer
+
+-- Botones de Movimiento (compactos)
+createFunctionButton("Vel x5", UDim2.new(0, 10, 0, 10), movementContent, function()
+	if player.Character and player.Character:FindFirstChild("Humanoid") then
+		player.Character.Humanoid.WalkSpeed = 80
+	end
+end)
+
+createFunctionButton("Volar", UDim2.new(0, 150, 0, 10), movementContent, function()
+	if player.Character and player.Character:FindFirstChild("Humanoid") then
+		player.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Flying)
+	end
+end)
+
+createFunctionButton("NoClip", UDim2.new(0, 10, 0, 40), movementContent, function()
+	if player.Character then
+		for _, part in pairs(player.Character:GetDescendants()) do
+			if part:IsA("BasePart") then
+				part.CanCollide = false
+			end
+		end
+	end
+end)
+
+createFunctionButton("Salto Alto", UDim2.new(0, 150, 0, 40), movementContent, function()
+	if player.Character and player.Character:FindFirstChild("Humanoid") then
+		player.Character.Humanoid.JumpPower = 150
+	end
+end)
+
+createFunctionButton("Teleport", UDim2.new(0, 10, 0, 70), movementContent, function()
+	if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+		local mouse = player:GetMouse()
+		player.Character.HumanoidRootPart.CFrame = CFrame.new(mouse.Hit.p)
+	end
+end)
+
+createFunctionButton("Gravedad 0", UDim2.new(0, 150, 0, 70), movementContent, function()
+	workspace.Gravity = 0
+end)
+
+createFunctionButton("Vel Normal", UDim2.new(0, 10, 0, 100), movementContent, function()
+	if player.Character and player.Character:FindFirstChild("Humanoid") then
+		player.Character.Humanoid.WalkSpeed = 16
+	end
+end)
+
+createFunctionButton("Gravedad Normal", UDim2.new(0, 150, 0, 100), movementContent, function()
+	workspace.Gravity = 196.2
+end)
+
+-- Contenido de la pestaña Jugador
+local playerContent = Instance.new("ScrollingFrame")
+playerContent.Name = "PlayerContent"
+playerContent.Size = UDim2.new(1, 0, 1, 0)
+playerContent.Position = UDim2.new(0, 0, 0, 0)
+playerContent.BackgroundTransparency = 1
+playerContent.BorderSizePixel = 0
+playerContent.ScrollBarThickness = 6
+playerContent.Visible = false
+playerContent.Parent = contentContainer
+
+-- Botones de Jugador (compactos)
+createFunctionButton("Dios Mode", UDim2.new(0, 10, 0, 10), playerContent, function()
+	if player.Character and player.Character:FindFirstChild("Humanoid") then
+		player.Character.Humanoid.MaxHealth = math.huge
+		player.Character.Humanoid.Health = math.huge
+	end
+end)
+
+createFunctionButton("Invisible", UDim2.new(0, 150, 0, 10), playerContent, function()
+	if player.Character then
+		for _, part in pairs(player.Character:GetDescendants()) do
+			if part:IsA("BasePart") then
+				part.Transparency = 1
+			end
+		end
+	end
+end)
+
+createFunctionButton("Gigante", UDim2.new(0, 10, 0, 40), playerContent, function()
+	if player.Character and player.Character:FindFirstChild("Humanoid") then
+		player.Character.Humanoid:Scale(5)
+	end
+end)
+
+createFunctionButton("Enano", UDim2.new(0, 150, 0, 40), playerContent, function()
+	if player.Character and player.Character:FindFirstChild("Humanoid") then
+		player.Character.Humanoid:Scale(0.2)
+	end
+end)
+
+createFunctionButton("Escudo", UDim2.new(0, 10, 0, 70), playerContent, function()
+	if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+		local shield = Instance.new("ForceField")
+		shield.Parent = player.Character
+	end
+end)
+
+createFunctionButton("Regen", UDim2.new(0, 150, 0, 70), playerContent, function()
+	if player.Character and player.Character:FindFirstChild("Humanoid") then
+		player.Character.Humanoid.Health = player.Character.Humanoid.MaxHealth
+	end
+end)
+
+-- Contenido de la pestaña Mundo
+local worldContent = Instance.new("ScrollingFrame")
+worldContent.Name = "WorldContent"
+worldContent.Size = UDim2.new(1, 0, 1, 0)
+worldContent.Position = UDim2.new(0, 0, 0, 0)
+worldContent.BackgroundTransparency = 1
+worldContent.BorderSizePixel = 0
+worldContent.ScrollBarThickness = 6
+worldContent.Visible = false
+worldContent.Parent = contentContainer
+
+-- Botones de Mundo (compactos)
+createFunctionButton("Noche", UDim2.new(0, 10, 0, 10), worldContent, function()
+	game.Lighting.ClockTime = 0
+end)
+
+createFunctionButton("Día", UDim2.new(0, 150, 0, 10), worldContent, function()
+	game.Lighting.ClockTime = 12
+end)
+
+createFunctionButton("Lluvia", UDim2.new(0, 10, 0, 40), worldContent, function()
+	game.Lighting.RainDensity = 0.5
+end)
+
+createFunctionButton("Niebla", UDim2.new(0, 150, 0, 40), worldContent, function()
+	game.Lighting.FogEnd = 50
+end)
+
+createFunctionButton("Cielo Estrellado", UDim2.new(0, 10, 0, 70), worldContent, function()
+	local sky = Instance.new("Sky")
+	sky.SkyboxBk = "rbxassetid://159454299"
+	sky.SkyboxDn = "rbxassetid://159454299"
+	sky.SkyboxFt = "rbxassetid://159454299"
+	sky.SkyboxLf = "rbxassetid://159454299"
+	sky.SkyboxRt = "rbxassetid://159454299"
+	sky.SkyboxUp = "rbxassetid://159454299"
+	sky.Parent = game.Lighting
+end)
+
+createFunctionButton("Sin Niebla", UDim2.new(0, 150, 0, 70), worldContent, function()
+	game.Lighting.FogEnd = 100000
+end)
+
+-- Contenido de la pestaña Herramientas
+local toolsContent = Instance.new("ScrollingFrame")
+toolsContent.Name = "ToolsContent"
+toolsContent.Size = UDim2.new(1, 0, 1, 0)
+toolsContent.Position = UDim2.new(0, 0, 0, 0)
+toolsContent.BackgroundTransparency = 1
+toolsContent.BorderSizePixel = 0
+toolsContent.ScrollBarThickness = 6
+toolsContent.Visible = false
+toolsContent.Parent = contentContainer
+
+-- Botones de Herramientas (compactos)
+createFunctionButton("Anti-Kick", UDim2.new(0, 10, 0, 10), toolsContent, function()
+	player.CharacterAdded:Connect(function(character)
+		character:WaitForChild("Humanoid").Died:Connect(function()
+			wait(1)
+			player:LoadCharacter()
+		end)
+	end)
+
+	if player.Character then
+		player.Character.Archivable = true
+	end
+end)
+
+createFunctionButton("FPS Boost", UDim2.new(0, 150, 0, 10), toolsContent, function()
+	game.Lighting.GlobalShadows = false
+	game.Lighting.FogEnd = 9e9
+
+	for _, obj in pairs(workspace:GetDescendants()) do
+		if obj:IsA("Decal") or obj:IsA("Texture") then
+			obj:Destroy()
+		end
+	end
+end)
+
+createFunctionButton("ESP", UDim2.new(0, 10, 0, 40), toolsContent, function()
+	for _, targetPlayer in pairs(game.Players:GetPlayers()) do
+		if targetPlayer ~= player and targetPlayer.Character then
+			local highlight = Instance.new("Highlight")
+			highlight.FillColor = Color3.new(1, 0, 0)
+			highlight.FillTransparency = 0.5
+			highlight.OutlineTransparency = 0
+			highlight.Parent = targetPlayer.Character
+		end
+	end
+end)
+
+createFunctionButton("BTools", UDim2.new(0, 150, 0, 40), toolsContent, function()
+	local tools = {"Hammer", "Clone", "Grab"}
+	for _, toolName in pairs(tools) do
+		local tool = Instance.new("Tool")
+		tool.Name = toolName
+		tool.Parent = player.Backpack
+
+		local handle = Instance.new("Part")
+		handle.Name = "Handle"
+		handle.Size = Vector3.new(1, 1, 1)
+		handle.Parent = tool
+	end
+end)
+
+createFunctionButton("Anti-AFK", UDim2.new(0, 10, 0, 70), toolsContent, function()
+	local virtualUser = game:GetService("VirtualUser")
+	game:GetService("Players").LocalPlayer.Idled:Connect(function()
+		virtualUser:Button2Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+		wait(1)
+		virtualUser:Button2Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+	end)
+end)
+
+createFunctionButton("Cámara Libre", UDim2.new(0, 150, 0, 70), toolsContent, function()
+	workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable
+	local camera = workspace.CurrentCamera
+	local moveSpeed = 50
+
+	local input = game:GetService("UserInputService")
+	local runService = game:GetService("RunService")
+
+	local movement = {
+		Forward = false,
+		Backward = false,
+		Left = false,
+		Right = false,
+		Up = false,
+		Down = false
+	}
+
+	input.InputBegan:Connect(function(key)
+		if key.KeyCode == Enum.KeyCode.W then movement.Forward = true end
+		if key.KeyCode == Enum.KeyCode.S then movement.Backward = true end
+		if key.KeyCode == Enum.KeyCode.A then movement.Left = true end
+		if key.KeyCode == Enum.KeyCode.D then movement.Right = true end
+		if key.KeyCode == Enum.KeyCode.Space then movement.Up = true end
+		if key.KeyCode == Enum.KeyCode.LeftControl then movement.Down = true end
+	end)
+
+	input.InputEnded:Connect(function(key)
+		if key.KeyCode == Enum.KeyCode.W then movement.Forward = false end
+		if key.KeyCode == Enum.KeyCode.S then movement.Backward = false end
+		if key.KeyCode == Enum.KeyCode.A then movement.Left = false end
+		if key.KeyCode == Enum.KeyCode.D then movement.Right = false end
+		if key.KeyCode == Enum.KeyCode.Space then movement.Up = false end
+		if key.KeyCode == Enum.KeyCode.LeftControl then movement.Down = false end
+	end)
+
+	runService.RenderStepped:Connect(function(delta)
+		local moveVector = Vector3.new()
+
+		if movement.Forward then moveVector = moveVector + camera.CFrame.LookVector end
+		if movement.Backward then moveVector = moveVector - camera.CFrame.LookVector end
+		if movement.Right then moveVector = moveVector + camera.CFrame.RightVector end
+		if movement.Left then moveVector = moveVector - camera.CFrame.RightVector end
+		if movement.Up then moveVector = moveVector + Vector3.new(0, 1, 0) end
+		if movement.Down then moveVector = moveVector - Vector3.new(0, 1, 0) end
+
+		camera.CFrame = camera.CFrame + moveVector * moveSpeed * delta
+	end)
+end)
+
+-- Sistema de pestañas
+local currentTab = movementTab
+local function showTab(tab)
+	currentTab = tab
+	movementContent.Visible = (tab == movementTab)
+	playerContent.Visible = (tab == playerTab)
+	worldContent.Visible = (tab == worldTab)
+	toolsContent.Visible = (tab == toolsTab)
+
+	-- Actualizar colores de pestañas
+	for _, tabButton in pairs(tabsContainer:GetChildren()) do
+		if tabButton:IsA("TextButton") then
+			tabButton.TextColor3 = (tabButton == tab) and Color3.new(1, 1, 1) or Color3.new(0.8, 0.8, 0.8)
+		end
+	end
+end
+
+-- Conectar pestañas
+movementTab.MouseButton1Click:Connect(function() showTab(movementTab) end)
+playerTab.MouseButton1Click:Connect(function() showTab(playerTab) end)
+worldTab.MouseButton1Click:Connect(function() showTab(worldTab) end)
+toolsTab.MouseButton1Click:Connect(function() showTab(toolsTab) end)
+
+-- Funcionalidad de botones
+closeButton.MouseButton1Click:Connect(function()
+	screenGui:Destroy()
+end)
+
+-- Funcionalidad de minimizar
+local isMinimized = false
+minimizeButton.MouseButton1Click:Connect(function()
+	isMinimized = not isMinimized
+	if isMinimized then
+		-- Guardar tamaño actual
+		mainFrame.Size = UDim2.new(0, 300, 0, 60) -- Solo barra de título y pestañas
+		contentContainer.Visible = false
+		minimizeButton.Text = "+"
+	else
+		-- Restaurar tamaño original
+		mainFrame.Size = UDim2.new(0, 300, 0, 400)
+		contentContainer.Visible = true
+		minimizeButton.Text = "-"
+	end
+end)
+
+-- Inicializar
+showTab(movementTab)
